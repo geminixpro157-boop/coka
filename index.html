@@ -11,62 +11,58 @@
 
 <style>
 :root {
-  --parch:     #F5EDD8;
-  --parch2:    #EDE0C4;
-  --parch3:    #E0D0AA;
-  --warm-white:#FBF7EF;
-  --cream:     #F9F4E8;
-  --gold:      #C9981A;
-  --gold2:     #E2B835;
-  --gold3:     #F5D060;
-  --gold-pale: #F9ECC8;
-  --gold-line: rgba(201,152,26,0.25);
-  --gold-dim:  rgba(201,152,26,0.12);
-  --mahogany:  #5C2D1E;
-  --mahogany2: #7A3D28;
-  --mahogany3: #9E5238;
-  --brown:     #3D2010;
-  --brown2:    #6B4020;
-  --ink:       #2A1A08;
-  --ink-mid:   #5C3E22;
-  --ink-light: #9A7A58;
-  --gGold: linear-gradient(135deg,#8B6510 0%,#C9981A 25%,#F5D060 50%,#E2B835 70%,#8B6510 100%);
+  --parch:      #F5EDD8;
+  --parch2:     #EDE0C4;
+  --parch3:     #E0D0AA;
+  --warm-white: #FBF7EF;
+  --cream:      #F9F4E8;
+  --gold:       #C9981A;
+  --gold2:      #E2B835;
+  --gold3:      #F5D060;
+  --gold-pale:  #F9ECC8;
+  --gold-line:  rgba(201,152,26,0.25);
+  --mahogany:   #5C2D1E;
+  --mahogany2:  #7A3D28;
+  --brown:      #3D2010;
+  --brown2:     #6B4020;
+  --ink:        #2A1A08;
+  --ink-mid:    #5C3E22;
+  --ink-light:  #9A7A58;
+  --gGold:  linear-gradient(135deg,#8B6510 0%,#C9981A 25%,#F5D060 50%,#E2B835 70%,#8B6510 100%);
   --gGoldH: linear-gradient(90deg,#8B6510 0%,#C9981A 30%,#F5D060 55%,#C9981A 75%,#8B6510 100%);
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--warm-white);color:var(--ink);font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.7}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--warm-white);color:var(--ink);font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.7;max-width:100vw}
 
-/* ── PAPER TEXTURE overlay ── */
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.5}
 
 /* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:300;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 4rem;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 4rem;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border-bottom-color:var(--gold-line);box-shadow:0 2px 24px rgba(58,32,16,0.06)}
 .nav-logo{text-decoration:none;display:flex;align-items:center}
 .nav-links{display:flex;gap:2.5rem;list-style:none}
-.nav-links a{font-family:'Lato',sans-serif;font-size:.72rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);text-decoration:none;transition:color .25s;position:relative}
+.nav-links a{font-size:.72rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mid);text-decoration:none;transition:color .25s;position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:1px;background:var(--gGoldH);transition:right .3s ease}
 .nav-links a:hover{color:var(--mahogany)}
 .nav-links a:hover::after{right:0}
-.nav-book{font-family:'Lato',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--mahogany);color:var(--parch);border:none;padding:.65rem 1.6rem;cursor:pointer;transition:background .25s,transform .2s;position:relative;overflow:hidden}
+.nav-book{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--mahogany);color:var(--parch);border:none;padding:.65rem 1.6rem;cursor:pointer;transition:background .25s;position:relative;overflow:hidden}
 .nav-book::before{content:'';position:absolute;inset:0;background:var(--mahogany2);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;z-index:0}
 .nav-book:hover::before{transform:scaleX(1)}
-.nav-book:hover{transform:translateY(-1px)}
 .nav-book span{position:relative;z-index:1}
 
-/* Hamburger */
 .hamburger{display:none;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer;padding:.25rem;flex-shrink:0}
 .hamburger span{display:block;width:24px;height:1.5px;background:var(--mahogany);transition:transform .3s,opacity .3s}
 .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
 .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 
-/* Mobile menu */
-.mobile-menu{position:fixed;inset:0;background:rgba(42,26,8,0.97);backdrop-filter:blur(24px);z-index:350;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.75rem;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.mobile-menu{position:fixed;inset:0;background:rgba(42,26,8,0.97);backdrop-filter:blur(24px);z-index:350;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
 .mobile-menu.open{transform:translateX(0)}
-.mobile-menu-logo{margin-bottom:.75rem}
+.mob-close{position:absolute;top:1.25rem;right:1.5rem;background:transparent;border:1px solid rgba(201,152,26,0.25);color:var(--gold);font-size:1rem;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .25s,color .25s}
+.mob-close:hover{border-color:var(--gold2);color:var(--gold2)}
+.mobile-menu-logo{margin-bottom:.5rem}
 .mobile-menu a{font-family:'Playfair Display',serif;font-size:1.1rem;font-style:italic;color:var(--parch);text-decoration:none;letter-spacing:.05em;transition:color .3s}
 .mobile-menu a:hover{color:var(--gold2)}
 .mob-divider{width:40px;height:1px;background:var(--gold-line)}
@@ -75,60 +71,32 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 
 /* ── HERO ── */
 .hero{min-height:100vh;background:var(--ink);position:relative;display:flex;align-items:center;overflow:hidden}
-
-/* Warm radial ambiance */
 .hero-ambi{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 30% 50%,rgba(90,45,15,0.55) 0%,rgba(42,26,8,0.9) 60%,rgba(20,10,2,1) 100%);pointer-events:none}
-/* Fine linen texture lines */
 .hero-lines{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(201,152,26,0.02) 3px,rgba(201,152,26,0.02) 4px);pointer-events:none}
-
-/* Decorative ornamental border frame */
 .hero-frame{position:absolute;inset:2rem;border:1px solid rgba(201,152,26,0.15);pointer-events:none}
 .hero-frame::before,.hero-frame::after{content:'';position:absolute;width:24px;height:24px;border-color:rgba(201,152,26,0.4);border-style:solid}
 .hero-frame::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
 .hero-frame::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
-
-.hero-content{position:relative;z-index:5;padding:0 5rem;max-width:680px}
-
-.hero-tag{font-family:'Lato',sans-serif;font-size:.58rem;font-weight:400;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:1rem;opacity:0;animation:fadeUp .7s ease forwards .2s}
-.hero-tag-line{width:36px;height:1px;background:var(--gold);opacity:.6}
-
-.hero-logo-wrap{margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s ease forwards .3s}
-
-.hero-tagline{font-family:'Playfair Display',serif;font-size:clamp(1rem,1.8vw,1.35rem);font-style:italic;font-weight:400;color:rgba(245,237,216,.65);line-height:1.75;max-width:440px;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s ease forwards .6s}
-
-/* Location switcher pills */
-.loc-switcher{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:3rem;opacity:0;animation:fadeUp .7s ease forwards .8s}
-.loc-pill{font-family:'Lato',sans-serif;font-size:.65rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(201,152,26,0.3);color:rgba(245,237,216,.5);padding:.45rem 1rem;cursor:pointer;transition:all .25s;background:transparent}
+.hero-content{position:relative;z-index:5;padding:6rem 5rem 4rem;max-width:680px}
+.hero-tag{font-size:.58rem;font-weight:400;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;opacity:0;animation:fadeUp .7s ease forwards .2s}
+.hero-tag-line{width:36px;height:1px;background:var(--gold);opacity:.6;flex-shrink:0}
+.hero-logo-wrap{margin-bottom:2rem;opacity:0;animation:fadeUp .9s ease forwards .3s}
+.hero-tagline{font-family:'Playfair Display',serif;font-size:clamp(.9rem,1.5vw,1.2rem);font-style:italic;color:rgba(245,237,216,.65);line-height:1.75;max-width:440px;margin-bottom:2rem;opacity:0;animation:fadeUp .8s ease forwards .6s}
+.loc-switcher{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s ease forwards .8s}
+.loc-pill{font-size:.65rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(201,152,26,0.3);color:rgba(245,237,216,.5);padding:.45rem 1rem;cursor:pointer;transition:all .25s;background:transparent}
 .loc-pill:hover{border-color:var(--gold);color:var(--gold2)}
 .loc-pill.active{background:var(--mahogany);border-color:var(--mahogany);color:var(--parch);font-weight:700}
-
 .hero-actions{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease forwards 1s}
 .btn-gold{font-family:'Lato',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--mahogany);color:var(--parch);border:1px solid var(--mahogany);padding:.9rem 2.25rem;cursor:pointer;text-decoration:none;display:inline-block;transition:background .25s,transform .2s}
 .btn-gold:hover{background:var(--mahogany2);transform:translateY(-1px)}
-.btn-outline{font-family:'Lato',sans-serif;font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;background:transparent;border:1px solid rgba(201,152,26,0.35);color:rgba(245,237,216,.6);padding:.9rem 2rem;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s}
+.btn-outline{font-size:.7rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;background:transparent;border:1px solid rgba(201,152,26,0.35);color:rgba(245,237,216,.6);padding:.9rem 2rem;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold2)}
-
-/* Hero right — dynamic location info panel */
-.hero-info{position:absolute;right:4rem;top:50%;transform:translateY(-50%);z-index:5;width:280px;opacity:0;animation:fadeUp .8s ease forwards 1.1s}
-.hi-card{background:rgba(58,32,16,0.6);border:1px solid rgba(201,152,26,0.2);backdrop-filter:blur(8px);padding:2rem}
-.hi-loc-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:var(--gold2);margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid rgba(201,152,26,0.15)}
-.hi-row{display:flex;gap:.85rem;align-items:flex-start;margin-bottom:1rem}
-.hi-row:last-child{margin-bottom:0}
-.hi-icon{font-size:.85rem;margin-top:.1rem;flex-shrink:0;width:1.25rem;text-align:center}
-.hi-lbl{font-size:.52rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:.2rem}
-.hi-val{font-size:.85rem;color:rgba(245,237,216,.75);line-height:1.5}
-.hi-val a{color:var(--gold2);text-decoration:none}
-
-/* Rating badge */
 .hero-rating{position:absolute;bottom:3rem;right:4rem;text-align:right;z-index:5;opacity:0;animation:fadeUp .7s ease forwards 1.2s}
 .hr-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;background:var(--gGold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
 .hr-stars{color:var(--gold2);font-size:.8rem;letter-spacing:.15em}
 .hr-lbl{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-light);margin-top:.2rem}
-
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 
-/* ── GOLD RULES ── */
-.gold-rule{height:1px;background:linear-gradient(to right,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
 .gold-rule-fat{height:3px;background:var(--gGoldH)}
 
 /* ── STATS ── */
@@ -140,15 +108,12 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 .stat-n{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;background:var(--gGold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;display:block}
 .stat-l{font-size:.58rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-light);margin-top:.4rem}
 
-/* ── SECTION COMMONS ── */
-.sec-tag{font-size:.58rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--mahogany);display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
-.sec-tag::before{content:'';width:24px;height:1px;background:var(--mahogany);opacity:.6;flex-shrink:0}
-.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:700;color:var(--ink);line-height:1.1}
+/* ── SECTION LABELS — always left-aligned ── */
+.sec-tag{font-size:.58rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--mahogany);display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;justify-content:flex-start;text-align:left}
+.sec-tag::before{content:'';width:24px;height:1px;background:currentColor;opacity:.6;flex-shrink:0}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.8rem);font-weight:700;color:var(--ink);line-height:1.1;text-align:left}
 .sec-title em{font-style:italic;color:var(--mahogany)}
 .sec-title .gold{background:var(--gGold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-
-/* Ornamental divider */
-.ornament{text-align:center;color:var(--gold);font-size:1.2rem;letter-spacing:.5em;opacity:.5;margin:1rem 0}
 
 /* ── ABOUT ── */
 .about{display:grid;grid-template-columns:1fr 1fr;background:var(--warm-white)}
@@ -156,23 +121,20 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 .about-text{font-size:.95rem;color:var(--ink-mid);line-height:1.9;margin-top:1.5rem}
 .about-text strong{color:var(--ink);font-weight:700}
 .about-quote{margin-top:2rem;padding:1.5rem 1.75rem;background:var(--gold-pale);border-left:3px solid var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--mahogany);line-height:1.7}
-.about-right{background:var(--parch);padding:7rem 4rem;display:flex;flex-direction:column;gap:0}
-
-/* 3-location cards */
-.loc-cards{display:flex;flex-direction:column;gap:1px;background:var(--parch3)}
-.loc-card{background:var(--parch);padding:1.75rem 2rem;border-left:3px solid transparent;transition:border-color .25s,background .25s,padding-left .25s;cursor:default}
+.about-right{background:var(--parch);padding:7rem 4rem;display:flex;flex-direction:column}
+.loc-cards{display:flex;flex-direction:column;gap:1px;background:var(--parch3);margin-top:1.5rem}
+.loc-card{background:var(--parch);padding:1.75rem 2rem;border-left:3px solid transparent;transition:border-color .25s,background .25s,padding-left .25s}
 .loc-card:hover{background:var(--warm-white);border-left-color:var(--gold);padding-left:2.5rem}
 .lc-num{font-size:.52rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
-.lc-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--mahogany);margin-bottom:.75rem}
+.lc-name{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:var(--mahogany);margin-bottom:.75rem}
 .lc-row{display:flex;gap:.75rem;font-size:.82rem;color:var(--ink-mid);margin-bottom:.3rem;align-items:flex-start}
 .lc-row:last-child{margin-bottom:0}
 .lc-icon{flex-shrink:0;width:1rem;text-align:center}
 .lc-row a{color:var(--mahogany2);text-decoration:none}
 
 /* ── SERVICES ── */
-.services{background:var(--parch);padding:8rem 5rem;position:relative}
-/* Subtle background ornament */
-.services::before{content:'"';font-family:'Playfair Display',serif;font-size:30rem;font-style:italic;color:rgba(201,152,26,.04);position:absolute;top:-6rem;right:-2rem;line-height:1;pointer-events:none;user-select:none}
+.services{background:var(--parch);padding:8rem 5rem;position:relative;overflow:hidden}
+.services::before{content:'"';font-family:'Playfair Display',serif;font-size:28rem;font-style:italic;color:rgba(201,152,26,.04);position:absolute;top:-5rem;right:-1rem;line-height:1;pointer-events:none;user-select:none}
 .svc-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;flex-wrap:wrap;gap:2rem;position:relative;z-index:1}
 .svc-note{font-size:.85rem;font-style:italic;color:var(--ink-light);max-width:260px;text-align:right;line-height:1.7}
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;position:relative;z-index:1}
@@ -183,7 +145,7 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 .svc-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-style:italic;color:rgba(201,152,26,.1);position:absolute;top:.75rem;right:1.25rem;line-height:1;transition:color .3s}
 .svc-card:hover .svc-num{color:rgba(201,152,26,.2)}
 .svc-icon{font-size:1.6rem;margin-bottom:1rem;display:block}
-.svc-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;transition:color .3s}
+.svc-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--ink);margin-bottom:.5rem;transition:color .3s}
 .svc-card:hover .svc-name{color:var(--mahogany)}
 .svc-desc{font-size:.8rem;color:var(--ink-light);line-height:1.7;margin-bottom:1.25rem}
 .svc-price{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--mahogany2)}
@@ -191,14 +153,16 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 /* ── LOCATIONS SECTION ── */
 .locations{background:var(--ink);padding:8rem 5rem;position:relative;overflow:hidden}
 .locations::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(90,45,15,0.3) 0%,transparent 70%);pointer-events:none}
-.loc-header{text-align:center;margin-bottom:4rem;position:relative;z-index:1}
+.loc-header{margin-bottom:4rem;position:relative;z-index:1}
+.loc-header .sec-tag{color:var(--gold2)}
+.loc-header .sec-tag::before{background:var(--gold2)}
 .loc-header .sec-title{color:var(--parch)}
 .loc-header .sec-title em{color:var(--gold2)}
 .loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,152,26,.12);border:1px solid rgba(201,152,26,.12);position:relative;z-index:1}
 .loc-item{background:rgba(42,26,8,.6);padding:3rem 2.5rem;transition:background .3s}
 .loc-item:hover{background:rgba(58,32,16,.8)}
 .li-num{font-family:'Playfair Display',serif;font-size:.7rem;font-style:italic;color:var(--gold);margin-bottom:1rem;opacity:.7}
-.li-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600;color:var(--parch);margin-bottom:1.5rem;border-bottom:1px solid rgba(201,152,26,.15);padding-bottom:1rem}
+.li-name{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;color:var(--parch);margin-bottom:1.5rem;border-bottom:1px solid rgba(201,152,26,.15);padding-bottom:1rem}
 .li-row{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem}
 .li-row:last-child{margin-bottom:0}
 .li-icon{width:32px;height:32px;border:1px solid rgba(201,152,26,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;transition:border-color .25s,background .25s}
@@ -211,27 +175,23 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 .li-maps:hover{border-color:var(--gold);color:var(--gold2)}
 
 /* ── TESTIMONIALS ── */
-.testimonials{background:var(--warm-white);padding:8rem 5rem;position:relative}
+.testimonials{background:var(--warm-white);padding:8rem 5rem}
 .testi-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;flex-wrap:wrap;gap:2rem}
-.testi-sum{display:flex;align-items:center;gap:1.5rem;border:1px solid var(--parch3);padding:1.25rem 2rem;background:var(--parch)}
+.testi-sum{display:flex;align-items:center;gap:1.5rem;border:1px solid var(--parch3);padding:1.25rem 2rem;background:var(--parch);flex-shrink:0}
 .ts-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;background:var(--gGold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
 .ts-stars{color:var(--gold);font-size:.85rem;letter-spacing:.12em}
 .ts-label{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-light);margin-top:.25rem}
-
-/* Carousel */
 .car-outer{position:relative;overflow:hidden;touch-action:pan-y}
 .car-track{display:flex;transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
 .testi-card{background:var(--cream);border:1px solid var(--parch3);border-bottom:3px solid transparent;padding:2.5rem;flex-shrink:0;position:relative;transition:border-bottom-color .3s,transform .3s,box-shadow .3s}
 .testi-card:hover{border-bottom-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 24px rgba(58,32,16,.06)}
 .tc-stars{color:var(--gold);font-size:.72rem;letter-spacing:.15em;margin-bottom:1.25rem}
 .tc-badge{position:absolute;top:1.5rem;right:1.5rem;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-light);background:var(--parch2);padding:.25rem .65rem}
-.tc-text{font-family:'Playfair Display',serif;font-size:.98rem;font-style:italic;color:var(--ink-mid);line-height:1.8;margin-bottom:2rem}
+.tc-text{font-family:'Playfair Display',serif;font-size:.95rem;font-style:italic;color:var(--ink-mid);line-height:1.8;margin-bottom:2rem}
 .tc-author{display:flex;align-items:center;gap:.85rem;border-top:1px solid var(--parch3);padding-top:1.25rem}
 .tc-avatar{width:38px;height:38px;background:var(--mahogany);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;font-weight:600;color:var(--parch);flex-shrink:0}
 .tc-name{font-size:.82rem;font-weight:700;color:var(--ink)}
 .tc-when{font-size:.65rem;color:var(--ink-light);margin-top:.1rem}
-
-/* Carousel controls */
 .car-controls{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:2.5rem}
 .car-btn{width:44px;height:44px;border:1px solid var(--parch3);background:var(--parch);color:var(--mahogany);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s}
 .car-btn:hover{border-color:var(--gold);background:var(--gold-pale);color:var(--mahogany2)}
@@ -243,42 +203,31 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 /* ── BOOKING ── */
 .booking{background:var(--parch);padding:8rem 5rem;border-top:2px solid var(--parch3)}
 .bk-inner{max-width:900px;margin:0 auto}
-.bk-head{text-align:center;margin-bottom:1.5rem}
-.ornament-line{display:flex;align-items:center;gap:1rem;justify-content:center;margin:1rem 0 2.5rem}
-.ornament-line::before,.ornament-line::after{content:'';flex:1;max-width:80px;height:1px;background:var(--gold-line)}
-.ornament-sym{color:var(--gold);font-size:.8rem;opacity:.6;letter-spacing:.3em}
-
-/* Location selector for booking */
-.bk-loc-select{display:flex;gap:.5rem;justify-content:center;margin-bottom:3rem;flex-wrap:wrap}
-.bk-loc-btn{font-family:'Lato',sans-serif;font-size:.62rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--parch3);background:var(--warm-white);color:var(--ink-light);padding:.55rem 1.2rem;cursor:pointer;transition:all .25s}
+.bk-head{margin-bottom:2rem}
+.bk-loc-select{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+.bk-loc-btn{font-size:.62rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--parch3);background:var(--warm-white);color:var(--ink-light);padding:.55rem 1.2rem;cursor:pointer;transition:all .25s}
 .bk-loc-btn:hover{border-color:var(--mahogany);color:var(--mahogany)}
 .bk-loc-btn.active{background:var(--mahogany);border-color:var(--mahogany);color:var(--parch);font-weight:700}
-
-/* Steps */
+.bk-loc-info{font-size:.78rem;font-style:italic;color:var(--ink-light);margin-bottom:2rem}
 .steps-row{display:flex;align-items:flex-start;justify-content:center;margin-bottom:3rem;flex-wrap:wrap}
 .step-item{display:flex;flex-direction:column;align-items:center;gap:.4rem}
-.step-dot{width:36px;height:36px;border:1px solid var(--parch3);display:flex;align-items:center;justify-content:center;font-family:'Lato',sans-serif;font-size:.78rem;font-weight:700;color:var(--ink-light);transition:all .3s;flex-shrink:0;background:var(--warm-white)}
+.step-dot{width:36px;height:36px;border:1px solid var(--parch3);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:var(--ink-light);transition:all .3s;flex-shrink:0;background:var(--warm-white)}
 .step-dot.active{border-color:var(--mahogany);color:var(--mahogany);background:var(--gold-pale)}
 .step-dot.done{background:var(--mahogany);border-color:var(--mahogany);color:var(--parch)}
 .step-line{height:1px;width:60px;background:var(--parch3);margin-top:18px;flex-shrink:0}
 .step-lbl{font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-light);text-align:center}
 .step-item.active .step-lbl{color:var(--mahogany)}
-
 .bk-panel{display:none}
 .bk-panel.active{display:block}
-
-/* Svc grid */
 .bk-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--parch3);border:1px solid var(--parch3);margin-bottom:2rem}
 .bk-svc{background:var(--warm-white);padding:1.5rem;cursor:pointer;transition:background .25s;position:relative;border:2px solid transparent}
 .bk-svc:hover{background:var(--gold-pale)}
 .bk-svc.selected{background:rgba(92,45,30,.06);border-color:var(--mahogany)}
 .bk-check{position:absolute;top:.6rem;right:.6rem;width:16px;height:16px;border:1px solid var(--parch3);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:transparent;transition:all .25s}
 .bk-svc.selected .bk-check{background:var(--mahogany);border-color:var(--mahogany);color:var(--parch)}
-.bk-svc-name{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:.2rem}
+.bk-svc-name{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:600;color:var(--ink);margin-bottom:.2rem}
 .bk-svc-price{font-size:.65rem;color:var(--ink-light)}
 .bk-svc.selected .bk-svc-price{color:var(--mahogany)}
-
-/* Calendar */
 .cal-wrap{margin-bottom:2rem;background:var(--warm-white);border:1px solid var(--parch3);padding:2rem}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
 .cal-lbl{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;font-weight:600;color:var(--mahogany)}
@@ -292,24 +241,18 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 .cal-day.selected{background:var(--mahogany)!important;color:var(--parch)!important;font-weight:700;border-color:transparent}
 .cal-day.today::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:var(--gold)}
 .cal-day.past{opacity:.2}
-
-/* Time slots */
 .time-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:2rem}
 .time-slot{padding:.75rem .4rem;text-align:center;font-size:.75rem;border:1px solid var(--parch3);cursor:pointer;transition:all .25s;color:var(--ink);background:var(--warm-white)}
 .time-slot.booked{color:var(--ink-light);border-color:var(--parch2);cursor:not-allowed;background:var(--parch);text-decoration:line-through;opacity:.5}
 .time-slot.available:hover{border-color:var(--gold);background:var(--gold-pale);color:var(--mahogany)}
 .time-slot.selected{background:var(--mahogany);color:var(--parch);border-color:var(--mahogany);font-weight:700}
 .slot-st{display:block;font-size:.4rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem;opacity:.6}
-
-/* Confirm */
 .confirm-box{background:var(--warm-white);border:1px solid var(--parch3);border-top:3px solid var(--gold);padding:2.5rem;margin-bottom:2rem}
 .confirm-ttl{font-family:'Playfair Display',serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mahogany);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--parch3)}
 .confirm-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--parch2)}
 .confirm-row:last-child{border-bottom:none}
 .cr-lbl{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-light)}
 .cr-val{font-family:'Playfair Display',serif;font-size:.95rem;font-style:italic;color:var(--mahogany)}
-
-/* BK form */
 .bk-form{display:flex;flex-direction:column;gap:1.25rem}
 .bk-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
 .bk-field{display:flex;flex-direction:column;gap:.4rem}
@@ -318,10 +261,8 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 .bk-field input:focus{border-color:var(--gold);border-bottom-color:var(--mahogany)}
 .bk-field input::placeholder{color:var(--ink-light);opacity:.45}
 .bk-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;flex-wrap:wrap;gap:1rem}
-.btn-back{font-family:'Lato',sans-serif;font-size:.62rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1px solid var(--parch3);color:var(--ink-light);padding:.8rem 1.75rem;cursor:pointer;transition:all .25s}
+.btn-back{font-size:.62rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;background:transparent;border:1px solid var(--parch3);color:var(--ink-light);padding:.8rem 1.75rem;cursor:pointer;transition:all .25s}
 .btn-back:hover{border-color:var(--mahogany);color:var(--mahogany)}
-
-/* BK Success */
 .bk-success{display:none;text-align:center;padding:4rem 2rem;background:var(--warm-white);border:1px solid var(--parch3);border-top:3px solid var(--gold)}
 .bk-s-icon{font-size:2.5rem;margin-bottom:1.5rem;display:block}
 .bk-s-title{font-family:'Playfair Display',serif;font-size:2.2rem;font-style:italic;font-weight:700;color:var(--mahogany);margin-bottom:.75rem}
@@ -331,9 +272,9 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 .contact{display:grid;grid-template-columns:1fr 1fr}
 .contact-dark{background:var(--brown);padding:7rem 4rem 7rem 5rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
 .contact-dark::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 20% 50%,rgba(90,45,15,0.4) 0%,transparent 70%);pointer-events:none}
-.contact-dark .sec-tag{color:var(--gold2)}
+.contact-dark .sec-tag{color:var(--gold2);position:relative;z-index:1}
 .contact-dark .sec-tag::before{background:var(--gold2)}
-.contact-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;color:var(--parch);margin:1.25rem 0 3rem;line-height:1.1}
+.contact-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;color:var(--parch);margin:1.25rem 0 3rem;line-height:1.1;position:relative;z-index:1}
 .contact-title em{font-style:italic;color:var(--gold2)}
 .ci-rows{display:flex;flex-direction:column;position:relative;z-index:1}
 .ci{display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem 0;border-bottom:1px solid rgba(201,152,26,.1);transition:padding-left .25s}
@@ -362,10 +303,10 @@ nav.scrolled{background:rgba(251,247,239,0.96);backdrop-filter:blur(20px);border
 .csubmit:hover{background:var(--mahogany2);transform:translateY(-1px)}
 
 /* ── FOOTER ── */
-footer{background:var(--ink);border-top:3px solid var(--gold);padding:2.5rem 5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+footer{background:var(--ink);border-top:3px solid var(--gold);padding:2rem 4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
 .footer-logo{display:flex;align-items:center;text-decoration:none}
 .footer-copy{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,237,216,.3)}
-.footer-links{display:flex;gap:2rem}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap}
 .footer-links a{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,237,216,.35);text-decoration:none;transition:color .25s}
 .footer-links a:hover{color:var(--gold2)}
 
@@ -373,48 +314,87 @@ footer{background:var(--ink);border-top:3px solid var(--gold);padding:2.5rem 5re
 .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
-/* ── RESPONSIVE ── */
+/* ══ RESPONSIVE ══ */
+
+/* Tablet 1100px */
 @media(max-width:1100px){
   .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .loc-grid{grid-template-columns:1fr}
+  .loc-grid{grid-template-columns:1fr 1fr}
   .bk-svc-grid{grid-template-columns:repeat(2,1fr)}
+  .services,.locations,.testimonials,.booking{padding-left:3rem;padding-right:3rem}
 }
+
+/* Mobile 900px */
 @media(max-width:900px){
-  nav{padding:0 1.5rem}
+  /* Nav */
+  nav{padding:0 1.25rem;height:64px}
   .nav-links,.nav-book{display:none}
   .hamburger{display:flex}
-  .hero-content{padding:0 1.5rem;max-width:100%}
-  .hero-info,.hero-rating{display:none}
-  .hero-frame{display:none}
+
+  /* Hero — content anchored top, padding accounts for nav */
+  .hero{align-items:flex-start}
+  .hero-content{padding:5.5rem 1.5rem 3rem;max-width:100%;width:100%}
+  .hero-frame,.hero-rating{display:none}
+  .hero-tagline{font-size:1rem;max-width:100%}
+
+  /* Stats */
   .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:1.75rem 1rem}
+
+  /* About */
   .about{grid-template-columns:1fr}
-  .about-left{padding:5rem 1.5rem;border-right:none;border-bottom:1px solid var(--parch3)}
+  .about-left{padding:4rem 1.5rem;border-right:none;border-bottom:1px solid var(--parch3)}
   .about-right{padding:4rem 1.5rem}
-  .services{padding:5rem 1.5rem}
-  .svc-grid{grid-template-columns:1fr}
+
+  /* ── Section headers: ALL left-aligned, consistent ── */
+  .sec-tag{justify-content:flex-start}
+  .sec-title{text-align:left;font-size:clamp(1.8rem,7vw,2.8rem)}
+
+  /* Services */
+  .services{padding:5rem 1.5rem;overflow:hidden}
+  .services::before{display:none}
+  .svc-header{flex-direction:column;align-items:flex-start;gap:1rem;margin-bottom:2.5rem}
   .svc-note{text-align:left;max-width:none}
-  .svc-header{flex-direction:column}
-  .locations{padding:5rem 1.5rem}
+  .svc-grid{grid-template-columns:1fr}
+
+  /* Locations */
+  .locations{padding:5rem 1.5rem;overflow:hidden}
+  .loc-header{margin-bottom:2.5rem}
+  .loc-grid{grid-template-columns:1fr}
+  .loc-item{padding:2rem 1.5rem}
+
+  /* Testimonials */
   .testimonials{padding:5rem 1.5rem}
-  .testi-header{flex-direction:column}
+  .testi-header{flex-direction:column;align-items:flex-start;gap:1.5rem;margin-bottom:2.5rem}
+  .testi-sum{align-self:flex-start}
+
+  /* Booking */
   .booking{padding:5rem 1.5rem}
-  .bk-svc-grid{grid-template-columns:1fr}
-  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .bk-loc-select{justify-content:flex-start}
+  .bk-svc-grid{grid-template-columns:1fr 1fr}
+  .time-grid{grid-template-columns:repeat(2,1fr)}
   .bk-row{grid-template-columns:1fr}
-  .steps-row{gap:.25rem}
-  .step-line{width:28px}
+  .steps-row{gap:.2rem}
+  .step-line{width:22px}
+
+  /* Contact */
   .contact{grid-template-columns:1fr}
-  .contact-dark{padding:5rem 1.5rem}
+  .contact-dark{padding:4rem 1.5rem}
+  .contact-dark::before{display:none}
   .contact-form{padding:4rem 1.5rem}
   .cform-row{grid-template-columns:1fr}
-  footer{padding:1.5rem;flex-direction:column;text-align:center}
-  .footer-links{justify-content:center;flex-wrap:wrap}
+
+  /* Footer */
+  footer{padding:1.5rem;flex-direction:column;text-align:center;gap:1rem}
+  .footer-links{justify-content:center}
 }
+
+/* Small mobile 480px */
 @media(max-width:480px){
-  .time-grid{grid-template-columns:repeat(2,1fr)}
-  .bk-loc-select{justify-content:flex-start}
-  .stat{padding:1.75rem 1rem}
-  .loc-switcher{gap:.35rem}
+  .hero-content{padding:5rem 1.25rem 2.5rem}
+  .bk-svc-grid{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:.75rem}
+  .btn-gold,.btn-outline{text-align:center;justify-content:center}
 }
 </style>
 </head>
@@ -422,39 +402,19 @@ footer{background:var(--ink);border-top:3px solid var(--gold);padding:2.5rem 5re
 
 <!-- ══ LOCATIONS DATA ══ -->
 <script>
-const LOCATIONS = [
-  {
-    id: 0,
-    name: '27. marta 14',
-    area: 'Beograd Centar',
-    address: '27. marta 14, Beograd',
-    phones: ['011 3225 532','061 2927 939'],
-    maps: 'https://maps.app.goo.gl/Cm7QwniLAMyoMwwY7'
-  },
-  {
-    id: 1,
-    name: 'Birčaninova 28',
-    area: 'Savski Venac',
-    address: 'Birčaninova 28, Beograd',
-    phones: ['011 3611 249','065 6066 496'],
-    maps: 'https://maps.app.goo.gl/mQ528o1tDEsxSRm3A'
-  },
-  {
-    id: 2,
-    name: 'Cara Nikolaja II 45',
-    area: 'Vračar',
-    address: 'Cara Nikolaja II 45, Beograd',
-    phones: ['011 2404 135','065 5608 706'],
-    maps: 'https://maps.app.goo.gl/qqe5grDPwUdu4SLH6'
-  }
+const LOCATIONS=[
+  {id:0,name:'27. marta 14',area:'Beograd Centar',address:'27. marta 14, Beograd',phones:['011 3225 532','061 2927 939'],maps:'https://maps.app.goo.gl/Cm7QwniLAMyoMwwY7'},
+  {id:1,name:'Birčaninova 28',area:'Savski Venac',address:'Birčaninova 28, Beograd',phones:['011 3611 249','065 6066 496'],maps:'https://maps.app.goo.gl/mQ528o1tDEsxSRm3A'},
+  {id:2,name:'Cara Nikolaja II 45',area:'Vračar',address:'Cara Nikolaja II 45, Beograd',phones:['011 2404 135','065 5608 706'],maps:'https://maps.app.goo.gl/qqe5grDPwUdu4SLH6'}
 ];
-let activeLoc = 0;
+let activeLoc=0;
 </script>
 
 <!-- ══ MOBILE MENU ══ -->
 <div class="mobile-menu" id="mobileMenu">
+  <button class="mob-close" onclick="closeMob()" aria-label="Затвори мени">✕</button>
   <div class="mobile-menu-logo">
-    <img src="Logo.png" alt="Цока Фризерски Салон" height="100" style="display:block;object-fit:contain;filter:drop-shadow(0 4px 16px rgba(201,152,26,0.3))">
+    <img src="Logo.png" alt="Цока" height="90" style="display:block;object-fit:contain;filter:drop-shadow(0 4px 16px rgba(201,152,26,0.3))">
   </div>
   <a href="#services" onclick="closeMob()">Услуге</a>
   <div class="mob-divider"></div>
@@ -471,7 +431,7 @@ let activeLoc = 0;
 <!-- ══ NAV ══ -->
 <nav id="nav">
   <a href="#" class="nav-logo">
-    <img src="Logo.png" alt="Цока" height="48" style="display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(201,152,26,0.25))">
+    <img src="Logo.png" alt="Цока" height="46" style="display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(201,152,26,0.25))">
   </a>
   <ul class="nav-links">
     <li><a href="#services">Услуге</a></li>
@@ -491,45 +451,25 @@ let activeLoc = 0;
   <div class="hero-ambi"></div>
   <div class="hero-lines"></div>
   <div class="hero-frame"></div>
-
   <div class="hero-content">
     <div class="hero-tag">
       <div class="hero-tag-line"></div>
       Фризерски салон · Београд · Осн. 2009
     </div>
-
     <div class="hero-logo-wrap">
       <img src="Logo.png" alt="Цока Фризерски Салон" style="display:block;width:min(360px,55vw);object-fit:contain;filter:drop-shadow(0 8px 40px rgba(201,152,26,0.2))">
     </div>
-
-    <p class="hero-tagline">
-      Три локације, један стандард — шеснаест година<br>
-      поверења и квалитета у срцу Београда.
-    </p>
-
-    <!-- Location switcher -->
+    <p class="hero-tagline">Три локације, један стандард — шеснаест година поверења и квалитета у срцу Београда.</p>
     <div class="loc-switcher" id="heroLocSwitcher">
       <button class="loc-pill active" onclick="switchLoc(0,this)">27. marta</button>
       <button class="loc-pill" onclick="switchLoc(1,this)">Birčaninova</button>
       <button class="loc-pill" onclick="switchLoc(2,this)">Cara Nikolaja</button>
     </div>
-
     <div class="hero-actions">
       <a href="#booking" class="btn-gold">Закажи термин</a>
       <a href="#services" class="btn-outline">Наше услуге →</a>
     </div>
   </div>
-
-  <!-- Dynamic location info card -->
-  <div class="hero-info">
-    <div class="hi-card" id="hiCard">
-      <div class="hi-loc-name" id="hiName">27. marta 14</div>
-      <div class="hi-row"><span class="hi-icon">📍</span><div><p class="hi-lbl">Адреса</p><p class="hi-val" id="hiAddr">27. marta 14, Beograd</p></div></div>
-      <div class="hi-row"><span class="hi-icon">📞</span><div><p class="hi-lbl">Телефон</p><p class="hi-val" id="hiPhone"><a href="tel:+381113225532">011 3225 532</a><br><a href="tel:+381612927939">061 2927 939</a></p></div></div>
-      <div class="hi-row"><span class="hi-icon">🕐</span><div><p class="hi-lbl">Рад. време</p><p class="hi-val">Пон–Суб: 08–20h<br>Нед: 10–16h</p></div></div>
-    </div>
-  </div>
-
   <div class="hero-rating">
     <div class="hr-num">4.6</div>
     <div class="hr-stars">★★★★★</div>
@@ -552,19 +492,13 @@ let activeLoc = 0;
   <div class="about-left">
     <p class="sec-tag reveal">О салону</p>
     <h2 class="sec-title reveal">Традиција која<br><em>говори сама</em><br>за себе</h2>
-    <p class="about-text reveal">
-      <strong>Фризерски салон Цока</strong> је београдска институција са преко 16 година искуства. Оно што је почело као један салон 2009. године, данас је мрежа од три локације у срцу Београда — свака са истим стандардом квалитета и истом топлином пријема.
-    </p>
-    <p class="about-text reveal" style="margin-top:.85rem">
-      Женско и мушко шишање, маникир, педикир, депилација, фарбање, феирање — све под једним кровом. Услуге које кијентима причињавају задовољство, а запосленима пружају понос.
-    </p>
-    <div class="about-quote reveal">
-      "Свака странка носи комад нас са собом кад изађе — зато свако шишање радимо срцем."
-    </div>
+    <p class="about-text reveal"><strong>Фризерски салон Цока</strong> је београдска институција са преко 16 година искуства. Оно што је почело као један салон 2009. године, данас је мрежа од три локације у срцу Београда — свака са истим стандардом квалитета и истом топлином пријема.</p>
+    <p class="about-text reveal" style="margin-top:.85rem">Женско и мушко шишање, маникир, педикир, депилација, фарбање, фенирање — све подједним кровом. Услуге које клијентима причињавају задовољство, а запосленима пружају понос.</p>
+    <div class="about-quote reveal">"Свака странка носи комад нас са собом кад изађе — зато свако шишање радимо срцем."</div>
   </div>
   <div class="about-right">
     <p class="sec-tag reveal">Три локације</p>
-    <h3 class="reveal" style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600;color:var(--ink);margin-bottom:1.5rem">Увек близу вас</h3>
+    <h3 class="reveal" style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600;color:var(--ink)">Увек близу вас</h3>
     <div class="loc-cards reveal">
       <div class="loc-card">
         <p class="lc-num">Локација 01</p>
@@ -593,62 +527,25 @@ let activeLoc = 0;
   <div class="svc-header">
     <div>
       <p class="sec-tag reveal">Услуге</p>
-      <h2 class="sec-title reveal">Sve što<br><em>trebate</em></h2>
+      <h2 class="sec-title reveal">Све што<br><em>Вам треба</em></h2>
     </div>
     <p class="svc-note reveal">Стручан тим, квалитетни производи и пажња посвећена сваком клијенту.</p>
   </div>
   <div class="svc-grid">
-    <div class="svc-card reveal">
-      <span class="svc-num">01</span>
-      <span class="svc-icon">✂️</span>
-      <h3 class="svc-name">Женско шишање</h3>
-      <p class="svc-desc">Прецизни резови за сваки тип косе и облик лица. Класични и савремени стилови.</p>
-      <span class="svc-price">од 1.500 РСД</span>
-    </div>
-    <div class="svc-card reveal">
-      <span class="svc-num">02</span>
-      <span class="svc-icon">💈</span>
-      <h3 class="svc-name">Мушко шишање</h3>
-      <p class="svc-desc">Класично и модерно мушко шишање. Брзо, прецизно, увек на нивоу.</p>
-      <span class="svc-price">од 900 РСД</span>
-    </div>
-    <div class="svc-card reveal">
-      <span class="svc-num">03</span>
-      <span class="svc-icon">🎨</span>
-      <h3 class="svc-name">Фарбање косе</h3>
-      <p class="svc-desc">Цела боја, прамени, балајаж и техника сенчења. Боја која сија и траје.</p>
-      <span class="svc-price">од 2.500 РСД</span>
-    </div>
-    <div class="svc-card reveal">
-      <span class="svc-num">04</span>
-      <span class="svc-icon">💨</span>
-      <h3 class="svc-name">Фенирање</h3>
-      <p class="svc-desc">Савршено феирање за сваки излазак. Глатко, волуминозно или са локнама.</p>
-      <span class="svc-price">од 1.200 РСД</span>
-    </div>
-    <div class="svc-card reveal">
-      <span class="svc-num">05</span>
-      <span class="svc-icon">💅</span>
-      <h3 class="svc-name">Маникир и педикир</h3>
-      <p class="svc-desc">Нега и уређивање ноктију. Класичан маникир, педикир и лакирање.</p>
-      <span class="svc-price">од 1.500 РСД</span>
-    </div>
-    <div class="svc-card reveal">
-      <span class="svc-num">06</span>
-      <span class="svc-icon">🪒</span>
-      <h3 class="svc-name">Депилација</h3>
-      <p class="svc-desc">Депилација воском свих партија тела. Брзо, ефикасно и дуготрајно.</p>
-      <span class="svc-price">од 800 РСД</span>
-    </div>
+    <div class="svc-card reveal"><span class="svc-num">01</span><span class="svc-icon">✂️</span><h3 class="svc-name">Женско шишање</h3><p class="svc-desc">Прецизни резови за сваки тип косе и облик лица. Класични и савремени стилови.</p><span class="svc-price">од 1.500 РСД</span></div>
+    <div class="svc-card reveal"><span class="svc-num">02</span><span class="svc-icon">💈</span><h3 class="svc-name">Мушко шишање</h3><p class="svc-desc">Класично и модерно мушко шишање. Брзо, прецизно, увек на нивоу.</p><span class="svc-price">од 900 РСД</span></div>
+    <div class="svc-card reveal"><span class="svc-num">03</span><span class="svc-icon">🎨</span><h3 class="svc-name">Фарбање косе</h3><p class="svc-desc">Цела боја, прамени, балајаж и техника сенчења. Боја која сија и траје.</p><span class="svc-price">од 2.500 РСД</span></div>
+    <div class="svc-card reveal"><span class="svc-num">04</span><span class="svc-icon">💨</span><h3 class="svc-name">Фенирање</h3><p class="svc-desc">Савршено фенирање за сваки излазак. Глатко, волуминозно или са локнама.</p><span class="svc-price">од 1.200 РСД</span></div>
+    <div class="svc-card reveal"><span class="svc-num">05</span><span class="svc-icon">💅</span><h3 class="svc-name">Маникир и педикир</h3><p class="svc-desc">Нега и уређивање ноктију. Класичан маникир, педикир и лакирање.</p><span class="svc-price">од 1.500 РСД</span></div>
+    <div class="svc-card reveal"><span class="svc-num">06</span><span class="svc-icon">🪒</span><h3 class="svc-name">Депилација</h3><p class="svc-desc">Депилација воском свих партија тела. Брзо, ефикасно и дуготрајно.</p><span class="svc-price">од 800 РСД</span></div>
   </div>
 </section>
 
-<!-- ══ LOCATIONS SECTION ══ -->
+<!-- ══ LOCATIONS ══ -->
 <section class="locations" id="locations">
   <div class="loc-header">
-    <p class="sec-tag reveal" style="justify-content:center;color:var(--gold2)">Три локације</p>
-    <h2 class="sec-title reveal" style="color:var(--parch)">Пронађите<br><em>нас</em></h2>
-    <div class="ornament-line reveal"><span class="ornament-sym">✦ ✦ ✦</span></div>
+    <p class="sec-tag reveal">Три локације</p>
+    <h2 class="sec-title reveal">Пронађите<br><em>нас</em></h2>
   </div>
   <div class="loc-grid">
     <div class="loc-item reveal">
@@ -690,29 +587,18 @@ let activeLoc = 0;
       <div><div class="ts-stars">★★★★★</div><div class="ts-label">368+ Google рецензија</div></div>
     </div>
   </div>
-
   <div class="car-outer" id="carOuter">
     <div class="car-track" id="carTrack">
-
       <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Одлична услуга, љубазно особље. И раде недељом — то је ретко! Већ годинама користим услуге овог салона. Љубазни, фини, професионални."</p><div class="tc-author"><div class="tc-avatar">А</div><div><p class="tc-name">Ана К.</p><p class="tc-when">Пре месец дана</p></div></div></div>
-
-      <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Цока је мој салон вишe од 10 година. Увек исти квалитет, увек иста топлина. Нема боље у овом делу Београда — то је просто чињеница."</p><div class="tc-author"><div class="tc-avatar">М</div><div><p class="tc-name">Милица Р.</p><p class="tc-when">Пре 3 недеље</p></div></div></div>
-
+      <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Цока је мој салон више од 10 година. Увек исти квалитет, увек иста топлина. Нема боље у овом делу Београда — то је просто чињеница."</p><div class="tc-author"><div class="tc-avatar">М</div><div><p class="tc-name">Милица Р.</p><p class="tc-when">Пре 3 недеље</p></div></div></div>
       <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Дечије шишање одрадили су за 15 минута, дете је остало мирно а резултат је савршен. Особље зна да ради са децом. Препоручујем свим родитељима!"</p><div class="tc-author"><div class="tc-avatar">Ј</div><div><p class="tc-name">Јелена П.</p><p class="tc-when">Пре 2 недеље</p></div></div></div>
-
-      <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Маникир и педикир — савршено урађено. Педантни су, чисти и пажљиви. Нокти су трајали пуних 3 недеље без оштећења. Врћам се сигурно!"</p><div class="tc-author"><div class="tc-avatar">С</div><div><p class="tc-name">Сара Б.</p><p class="tc-when">Пре 5 недеља</p></div></div></div>
-
+      <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Маникир и педикир — савршено урађено. Педантни су, чисти и пажљиви. Нокти су трајали пуних 3 недеље без оштећења. Враћам се сигурно!"</p><div class="tc-author"><div class="tc-avatar">С</div><div><p class="tc-name">Сара Б.</p><p class="tc-when">Пре 5 недеља</p></div></div></div>
       <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Фарбање и балајаж — тачно оно што сам замислила! Нису журили, објаснили су ми све и резултат је превазишао очекивања. Пријатна атмосфера."</p><div class="tc-author"><div class="tc-avatar">Н</div><div><p class="tc-name">Невена Д.</p><p class="tc-when">Пре месец дана</p></div></div></div>
-
       <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Три локације значи увек близу куће или посла. Испробао сам сва три — исти квалитет на сваком месту. То је права мера поузданости."</p><div class="tc-author"><div class="tc-avatar">Д</div><div><p class="tc-name">Душан М.</p><p class="tc-when">Пре 6 недеља</p></div></div></div>
-
-      <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Депилација воском — брзо, прецизно и без непотребног бола. Особље је пријатно и дискретно. Долазим редовно вишe од две године."</p><div class="tc-author"><div class="tc-avatar">Т</div><div><p class="tc-name">Тамара Н.</p><p class="tc-when">Пре 2 месеца</p></div></div></div>
-
-      <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Феирање за венчање — сви су ме питали ко ми је радио косу. Цока је направила савршену фризуру која је трајала цео дан. Хвала пуно!"</p><div class="tc-author"><div class="tc-avatar">К</div><div><p class="tc-name">Катарина В.</p><p class="tc-when">Пре недељу дана</p></div></div></div>
-
+      <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Депилација воском — брзо, прецизно и без непотребног бола. Особље је пријатно и дискретно. Долазим редовно више од две године."</p><div class="tc-author"><div class="tc-avatar">Т</div><div><p class="tc-name">Тамара Н.</p><p class="tc-when">Пре 2 месеца</p></div></div></div>
+      <div class="testi-card"><span class="tc-badge">Google</span><div class="tc-stars">★★★★★</div><p class="tc-text">"Фенирање за венчање — сви су ме питали ко ми је радио косу. Цока је направила савршену фризуру која је трајала цео дан. Хвала пуно!"</p><div class="tc-author"><div class="tc-avatar">К</div><div><p class="tc-name">Катарина В.</p><p class="tc-when">Пре недељу дана</p></div></div></div>
     </div>
   </div>
-
   <div class="car-controls">
     <button class="car-btn" id="cPrev" onclick="cPrev()" aria-label="Претходни">‹</button>
     <div class="car-dots" id="cDots"></div>
@@ -724,19 +610,15 @@ let activeLoc = 0;
 <section class="booking" id="booking">
   <div class="bk-inner">
     <div class="bk-head">
-      <p class="sec-tag" style="justify-content:center">Онлајн заказивање</p>
+      <p class="sec-tag">Онлајн заказивање</p>
       <h2 class="sec-title">Закажите <em>термин</em></h2>
     </div>
-    <div class="ornament-line"><span class="ornament-sym">✦ ✦ ✦</span></div>
-
-    <!-- Location selector -->
-    <div class="bk-loc-select" id="bkLocSelect">
+    <div class="bk-loc-select" id="bkLocSelect" style="margin-top:1.5rem">
       <button class="bk-loc-btn active" onclick="setBkLoc(0,this)">27. marta</button>
       <button class="bk-loc-btn" onclick="setBkLoc(1,this)">Birčaninova</button>
       <button class="bk-loc-btn" onclick="setBkLoc(2,this)">Cara Nikolaja</button>
     </div>
-    <p style="text-align:center;font-size:.78rem;font-style:italic;color:var(--ink-light);margin-bottom:2.5rem" id="bkLocInfo">Заказујете за: <strong style="color:var(--mahogany)">27. marta 14</strong></p>
-
+    <p class="bk-loc-info" id="bkLocInfo">Заказујете за: <strong style="color:var(--mahogany)">27. marta 14</strong></p>
     <div class="steps-row" id="stepsRow">
       <div class="step-item active" id="si1"><div class="step-dot active" id="sd1">1</div><div class="step-lbl">Услуга</div></div>
       <div class="step-line"></div>
@@ -746,8 +628,6 @@ let activeLoc = 0;
       <div class="step-line"></div>
       <div class="step-item" id="si4"><div class="step-dot" id="sd4">4</div><div class="step-lbl">Потврда</div></div>
     </div>
-
-    <!-- Step 1 -->
     <div class="bk-panel active" id="bkP1">
       <div class="bk-svc-grid">
         <div class="bk-svc" data-svc="Женско шишање" data-price="од 1.500 РСД" onclick="pickSvc(this)"><div class="bk-check">✓</div><div class="bk-svc-name">✂️ Женско шишање</div><div class="bk-svc-price">од 1.500 РСД · ~45 мин</div></div>
@@ -759,8 +639,6 @@ let activeLoc = 0;
       </div>
       <div class="bk-nav"><div></div><button class="btn-gold" onclick="goStep(2)">Следећи корак →</button></div>
     </div>
-
-    <!-- Step 2 -->
     <div class="bk-panel" id="bkP2">
       <div class="cal-wrap">
         <div class="cal-nav">
@@ -772,15 +650,11 @@ let activeLoc = 0;
       </div>
       <div class="bk-nav"><button class="btn-back" onclick="goStep(1)">← Назад</button><button class="btn-gold" onclick="goStep(3)">Следећи корак →</button></div>
     </div>
-
-    <!-- Step 3 -->
     <div class="bk-panel" id="bkP3">
       <p style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-light);margin-bottom:1.5rem">Слободни термини за <span id="dateLbl" style="color:var(--mahogany);font-weight:700"></span></p>
       <div class="time-grid" id="timeGrid"></div>
       <div class="bk-nav"><button class="btn-back" onclick="goStep(2)">← Назад</button><button class="btn-gold" onclick="goStep(4)">Следећи корак →</button></div>
     </div>
-
-    <!-- Step 4 -->
     <div class="bk-panel" id="bkP4">
       <div class="confirm-box">
         <div class="confirm-ttl">Преглед заказивања</div>
@@ -799,8 +673,6 @@ let activeLoc = 0;
       </div>
       <div class="bk-nav"><button class="btn-back" onclick="goStep(3)">← Назад</button><button class="btn-gold" onclick="confirmBk()">Потврди термин ✓</button></div>
     </div>
-
-    <!-- Success -->
     <div class="bk-success" id="bkSuccess">
       <span class="bk-s-icon">✂️</span>
       <div class="bk-s-title">Термин потврђен!</div>
@@ -824,9 +696,9 @@ let activeLoc = 0;
     </div>
     <div class="socials reveal">
       <a href="https://www.instagram.com/saloncoka/" target="_blank" class="soc-btn">Instagram</a>
-      <a href="https://maps.app.goo.gl/Cm7QwniLAMyoMwwY7" target="_blank" class="soc-btn">27. marta → Mapa</a>
-      <a href="https://maps.app.goo.gl/mQ528o1tDEsxSRm3A" target="_blank" class="soc-btn">Birčaninova → Mapa</a>
-      <a href="https://maps.app.goo.gl/qqe5grDPwUdu4SLH6" target="_blank" class="soc-btn">Cara Nikolaja → Mapa</a>
+      <a href="https://maps.app.goo.gl/Cm7QwniLAMyoMwwY7" target="_blank" class="soc-btn">27. marta</a>
+      <a href="https://maps.app.goo.gl/mQ528o1tDEsxSRm3A" target="_blank" class="soc-btn">Birčaninova</a>
+      <a href="https://maps.app.goo.gl/qqe5grDPwUdu4SLH6" target="_blank" class="soc-btn">Cara Nikolaja</a>
     </div>
   </div>
   <div class="contact-form">
@@ -840,24 +712,11 @@ let activeLoc = 0;
       </div>
       <div class="cfield">
         <label>Локација</label>
-        <select>
-          <option value="" disabled selected>Изаберите локацију</option>
-          <option>27. marta 14</option>
-          <option>Birčaninova 28 · Savski Venac</option>
-          <option>Cara Nikolaja II 45 · Vračar</option>
-        </select>
+        <select><option value="" disabled selected>Изаберите локацију</option><option>27. marta 14</option><option>Birčaninova 28 · Savski Venac</option><option>Cara Nikolaja II 45 · Vračar</option></select>
       </div>
       <div class="cfield">
         <label>Услуга</label>
-        <select>
-          <option value="" disabled selected>Изаберите услугу</option>
-          <option>Женско шишање</option>
-          <option>Мушко шишање</option>
-          <option>Фарбање косе</option>
-          <option>Фенирање</option>
-          <option>Маникир и педикир</option>
-          <option>Депилација</option>
-        </select>
+        <select><option value="" disabled selected>Изаберите услугу</option><option>Женско шишање</option><option>Мушко шишање</option><option>Фарбање косе</option><option>Фенирање</option><option>Маникир и педикир</option><option>Депилација</option></select>
       </div>
       <div class="cfield"><label>Порука</label><textarea rows="3" placeholder="Ваша порука или жељени термин..."></textarea></div>
       <button type="submit" class="csubmit">Пошаљите поруку</button>
@@ -870,7 +729,7 @@ let activeLoc = 0;
   <a href="#" class="footer-logo">
     <img src="Logo.png" alt="Цока" height="50" style="display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(201,152,26,0.2))">
   </a>
-  <span class="footer-copy">© 2026 Фризерски салон Цока · Оснoван 2009 · Београд</span>
+  <span class="footer-copy">© 2026 Фризерски салон Цока · Основан 2009 · Београд</span>
   <div class="footer-links">
     <a href="https://www.instagram.com/saloncoka/" target="_blank">Instagram</a>
     <a href="https://maps.app.goo.gl/Cm7QwniLAMyoMwwY7" target="_blank">Mapa 1</a>
@@ -892,7 +751,7 @@ function closeMob(){
   document.body.style.overflow='';
 }
 
-/* ── NAV SCROLL ── */
+/* ── NAV ── */
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60));
 
 /* ── REVEAL ── */
@@ -901,24 +760,20 @@ const obs=new IntersectionObserver((entries)=>{
 },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
-/* ── LOCATION SWITCHER (hero) ── */
-function switchLoc(idx, btn) {
-  activeLoc = idx;
-  const loc = LOCATIONS[idx];
+/* ── HERO LOCATION SWITCHER ── */
+function switchLoc(idx,btn){
+  activeLoc=idx;
   document.querySelectorAll('.loc-pill').forEach(p=>p.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('hiName').textContent = loc.name;
-  document.getElementById('hiAddr').textContent = loc.address;
-  document.getElementById('hiPhone').innerHTML = loc.phones.map((p,i)=>`<a href="tel:+381${p.replace(/[ \-]/g,'').slice(1)}">${p}</a>`).join('<br>');
 }
 
-/* ── LOCATION SELECTOR (booking) ── */
-let bkLocIdx = 0;
-function setBkLoc(idx, btn) {
-  bkLocIdx = idx;
+/* ── BOOKING LOCATION ── */
+let bkLocIdx=0;
+function setBkLoc(idx,btn){
+  bkLocIdx=idx;
   document.querySelectorAll('.bk-loc-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('bkLocInfo').innerHTML = `Заказујете за: <strong style="color:var(--mahogany)">${LOCATIONS[idx].address}</strong>`;
+  document.getElementById('bkLocInfo').innerHTML=`Заказујете за: <strong style="color:var(--mahogany)">${LOCATIONS[idx].address}</strong>`;
 }
 
 /* ── CAROUSEL ── */
@@ -1038,7 +893,6 @@ function renderSlots(){
   const g=document.getElementById('timeGrid');g.innerHTML='';
   const slots=[];
   for(let h=8;h<20;h++){slots.push(pad(h)+':00');slots.push(pad(h)+':30')}
-  // Seed combines date + location so each location has different availability
   const seedStr=(bk.date||'x')+(bkLocIdx);
   const rng=seeded([...seedStr].reduce((a,c)=>a+c.charCodeAt(0),0));
   slots.forEach(t=>{
@@ -1083,7 +937,6 @@ function resetBk(){
   goStep(1);
 }
 
-/* ── CONTACT FORM ── */
 function handleForm(e){
   e.preventDefault();
   const btn=e.target.querySelector('.csubmit');
